@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <title>BIMA STEM-Adaptif Aceh</title>
+    <link rel="manifest" href="manifest.webmanifest?v=5">
+    <link rel="stylesheet" href="styles.css?v=5">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi aplikasi">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">B</div>
+          <div>
+            <strong>BIMA Riset</strong>
+            <span>STEM-Adaptif Aceh</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a href="#dashboard" class="nav-link active" data-view="dashboard">Dashboard</a>
+          <a href="#sync" class="nav-link" data-view="sync">Supabase</a>
+          <a href="#timeline" class="nav-link" data-view="timeline">Timeline</a>
+          <a href="#tasks" class="nav-link" data-view="tasks">Pekerjaan</a>
+          <a href="#finance" class="nav-link" data-view="finance">Arus Dana</a>
+          <a href="#team" class="nav-link" data-view="team">Tim</a>
+          <a href="#access" class="nav-link" data-view="access">Akses</a>
+          <a href="#outputs" class="nav-link" data-view="outputs">Luaran</a>
+          <a href="#pwa" class="nav-link" data-view="pwa">PWA Builder</a>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PP-251000240684</p>
+            <h1>Model Pembelajaran Fisika STEM-Adaptif</h1>
+            <p class="subtitle">Berbasis potensi alam dan kearifan lokal untuk literasi kebencanaan siswa SMP kawasan rawan bencana hidrometeorologi Aceh.</p>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="exportData" title="Ekspor data" aria-label="Ekspor data">
+              <span aria-hidden="true">EX</span>
+            </button>
+            <label class="icon-button file-trigger" title="Impor data" aria-label="Impor data">
+              <span aria-hidden="true">IM</span>
+              <input type="file" id="importData" accept="application/json">
+            </label>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active" aria-labelledby="dashboard-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Halaman depan</p>
+              <h2 id="dashboard-title">Kendali penelitian</h2>
+            </div>
+            <div class="deadline-box">
+              <label for="deadlineInput">Akhir pelaporan</label>
+              <input id="deadlineInput" type="date">
+              <strong id="deadlineText">-</strong>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span>Dana disetujui tahun 1</span>
+              <strong id="approvedBudget">Rp0</strong>
+              <small>RAB perbaikan BIMA</small>
+            </article>
+            <article class="metric-card">
+              <span>Realisasi keluar</span>
+              <strong id="spentBudget">Rp0</strong>
+              <small id="spentPercent">0% dari dana masuk</small>
+            </article>
+            <article class="metric-card">
+              <span>Sisa kas</span>
+              <strong id="cashBalance">Rp0</strong>
+              <small>berdasarkan transaksi</small>
+            </article>
+            <article class="metric-card">
+              <span>Progress tugas</span>
+              <strong id="taskProgress">0%</strong>
+              <small id="taskSummary">0 dari 0 selesai</small>
+            </article>
+          </div>
+
+          <div class="dashboard-layout">
+            <section class="panel flow-panel">
+              <div class="panel-heading">
+                <h3>Diagram alur kerja ADDIE</h3>
+                <span>2026-2027</span>
+              </div>
+              <div class="flow-diagram" id="flowDiagram" aria-label="Diagram alur penelitian"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Komposisi anggaran</h3>
+                <span>Rp139,4 juta</span>
+              </div>
+              <canvas id="budgetChart" width="520" height="280" aria-label="Diagram anggaran"></canvas>
+              <div class="legend-list" id="budgetLegend"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Pekerjaan paling dekat</h3>
+              <span id="nextTaskCount">0 item</span>
+            </div>
+            <div id="nextTasks" class="task-strip"></div>
+          </section>
+        </section>
+
+        <section id="timeline" class="view" aria-labelledby="timeline-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Timing kegiatan</p>
+              <h2 id="timeline-title">Timeline penelitian</h2>
+            </div>
+            <select id="timelineYear" aria-label="Pilih tahun timeline">
+              <option value="2026">Tahun 1 - 2026</option>
+              <option value="2027">Tahun 2 - 2027</option>
+            </select>
+          </div>
+          <div class="panel timeline-panel">
+            <div id="timelineGrid" class="timeline-grid"></div>
+          </div>
+        </section>
+
+        <section id="tasks" class="view" aria-labelledby="tasks-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Manajemen kerja</p>
+              <h2 id="tasks-title">Daftar pekerjaan tim</h2>
+            </div>
+            <button class="primary-button" id="addTaskBtn">Tambah tugas</button>
+          </div>
+          <div class="panel controls-row">
+            <input id="taskSearch" type="search" placeholder="Cari tugas, PIC, atau tahap">
+            <select id="taskStatusFilter" aria-label="Filter status tugas">
+              <option value="all">Semua status</option>
+              <option value="Belum mulai">Belum mulai</option>
+              <option value="Berjalan">Berjalan</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Tertahan">Tertahan</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tugas</th>
+                  <th>Tahap</th>
+                  <th>PIC</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="taskTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="finance" class="view" aria-labelledby="finance-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Arus keluar masuk</p>
+              <h2 id="finance-title">Kontrol dana hibah</h2>
+            </div>
+            <div class="button-group">
+              <button class="secondary-button" id="addFundRequestBtn">Ajukan dana</button>
+              <button class="primary-button" id="addTransactionBtn">Tambah transaksi</button>
+            </div>
+          </div>
+          <div class="finance-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Rencana per komponen</h3>
+                <span id="planTotal">Rp0</span>
+              </div>
+              <div id="budgetRows" class="budget-rows"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Transaksi</h3>
+                <span id="transactionTotal">Rp0</span>
+              </div>
+              <div id="transactionList" class="transaction-list"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-heading">
+              <h3>Pengajuan dana</h3>
+              <span id="fundRequestTotal">0 menunggu</span>
+            </div>
+            <div id="fundRequestList" class="fund-request-list"></div>
+          </section>
+        </section>
+
+        <section id="team" class="view" aria-labelledby="team-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Pembagian peran</p>
+              <h2 id="team-title">Tim penelitian</h2>
+            </div>
+          </div>
+          <div id="teamGrid" class="team-grid"></div>
+        </section>
+
+        <section id="access" class="view" aria-labelledby="access-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Akun dan izin</p>
+              <h2 id="access-title">Kontrol akses tim</h2>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Akun awal yang sudah disiapkan</h3>
+              <span>siap dipindahkan ke Supabase</span>
+            </div>
+            <div id="accessGrid" class="access-grid"></div>
+          </div>
+          <div class="panel workflow-panel">
+            <div class="panel-heading">
+              <h3>Alur persetujuan dana</h3>
+              <span>uang keluar setelah disetujui</span>
+            </div>
+            <div class="approval-flow">
+              <div><strong>1</strong><span>Anggota mengajukan dana</span></div>
+              <div><strong>2</strong><span>Ketua memeriksa RAB dan bukti</span></div>
+              <div><strong>3</strong><span>Jika disetujui, dana tercatat keluar</span></div>
+              <div><strong>4</strong><span>Audit log menyimpan jejak perubahan</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="outputs" class="view" aria-labelledby="outputs-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Target pelaporan</p>
+              <h2 id="outputs-title">Luaran dan capaian</h2>
+            </div>
+          </div>
+          <div id="outputGrid" class="output-grid"></div>
+        </section>
+
+        <section id="sync" class="view" aria-labelledby="sync-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">Koneksi online</p>
+              <h2 id="sync-title">Supabase login dan sinkronisasi</h2>
+            </div>
+            <button class="primary-button" id="syncSupabaseBtn">Sinkronkan data</button>
+          </div>
+          <div class="sync-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Status koneksi</h3>
+                <span id="supabaseStatus">Belum login</span>
+              </div>
+              <p id="supabaseDetail" class="muted-text">Masuk memakai email yang sudah terdaftar sebagai anggota proyek.</p>
+              <form id="loginForm" class="inline-form">
+                <input name="email" type="email" placeholder="email anggota tim" required>
+                <button class="primary-button">Kirim link/kode</button>
+              </form>
+              <form id="otpForm" class="inline-form">
+                <input name="email" type="email" placeholder="email yang sama" required>
+                <input name="token" inputmode="numeric" maxlength="8" placeholder="kode OTP 8 digit" required>
+                <button class="primary-button">Verifikasi kode</button>
+              </form>
+              <div class="button-group">
+                <button class="secondary-button" id="logoutSupabaseBtn" type="button">Keluar</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Data yang tersambung</h3>
+                <span>Supabase REST API</span>
+              </div>
+              <ul class="sync-list">
+                <li>Projects dan anggota tim</li>
+                <li>Budget categories dan transaksi</li>
+                <li>Tasks dan progress</li>
+                <li>Fund requests dan approval ketua</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="pwa" class="view" aria-labelledby="pwa-title">
+          <div class="view-header">
+            <div>
+              <p class="eyebrow">PWA Builder</p>
+              <h2 id="pwa-title">Siap dipasang dan dipakai offline</h2>
+            </div>
+            <button class="primary-button" id="installPwaBtn" disabled>Pasang aplikasi</button>
+          </div>
+          <div class="pwa-grid">
+            <article class="panel pwa-card">
+              <h3>Manifest</h3>
+              <p id="manifestStatus">Mengecek manifest...</p>
+            </article>
+            <article class="panel pwa-card">
+              <h3>Service worker</h3>
+              <p id="swStatus">Mengecek mode offline...</p>
+            </article>
+            <article class="panel pwa-card">
+              <h3>Data lokal</h3>
+              <p>Perubahan tugas dan transaksi tersimpan di browser perangkat ini.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="taskDialog">
+      <form method="dialog" id="taskForm" class="dialog-form">
+        <h3>Tambah tugas</h3>
+        <input name="title" placeholder="Nama tugas" required>
+        <select name="phase" required>
+          <option>Analysis</option>
+          <option>Design</option>
+          <option>Development</option>
+          <option>Implementation</option>
+          <option>Evaluation</option>
+          <option>Pelaporan</option>
+        </select>
+        <input name="owner" placeholder="PIC" required>
+        <input name="deadline" type="date" required>
+        <select name="status" required>
+          <option>Belum mulai</option>
+          <option>Berjalan</option>
+          <option>Selesai</option>
+          <option>Tertahan</option>
+        </select>
+        <menu>
+          <button value="cancel" type="button" class="secondary-button" data-close-dialog>Batal</button>
+          <button value="default" class="primary-button">Simpan</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="transactionDialog">
+      <form method="dialog" id="transactionForm" class="dialog-form">
+        <h3>Tambah transaksi</h3>
+        <select name="type" required>
+          <option value="in">Dana masuk</option>
+          <option value="out">Dana keluar</option>
+        </select>
+        <input name="date" type="date" required>
+        <input name="description" placeholder="Uraian transaksi" required>
+        <select name="category" required></select>
+        <input name="amount" type="number" min="0" step="1000" placeholder="Nominal" required>
+        <menu>
+          <button value="cancel" type="button" class="secondary-button" data-close-dialog>Batal</button>
+          <button value="default" class="primary-button">Simpan</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="fundRequestDialog">
+      <form method="dialog" id="fundRequestForm" class="dialog-form">
+        <h3>Ajukan penggunaan dana</h3>
+        <input name="requestedBy" placeholder="Nama pengaju" required>
+        <input name="date" type="date" required>
+        <input name="purpose" placeholder="Tujuan penggunaan dana" required>
+        <select name="category" required></select>
+        <input name="thirdParty" placeholder="Pihak ketiga/vendor jika ada">
+        <input name="amount" type="number" min="0" step="1000" placeholder="Nominal diajukan" required>
+        <menu>
+          <button value="cancel" type="button" class="secondary-button" data-close-dialog>Batal</button>
+          <button value="default" class="primary-button">Ajukan</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="supabase-config.js?v=5"></script>
+    <script src="supabase-api.js?v=5"></script>
+    <script src="app.js?v=5"></script>
+  </body>
+</html>
